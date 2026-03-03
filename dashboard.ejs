@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chief Editor Dashboard - ONNIEONE News</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #000000;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 25px;
+            border-bottom: 1px solid #2d2d2d;
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .sidebar-header h2 span {
+            color: #dc2626;
+        }
+
+        .sidebar-header p {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e5e5e5;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: #1a1a1a;
+            color: #dc2626;
+            border-left-color: #dc2626;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title h1 {
+            color: #1a1a1a;
+            font-size: 1.8rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-info h3 {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-info .number {
+            color: #1a1a1a;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dc2626;
+            font-size: 1.8rem;
+        }
+
+        .pending-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .pending-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .btn-approve {
+            padding: 5px 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .btn-reject {
+            padding: 5px 10px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><span>ONNIEONE</span> NEWS</h2>
+            <p>Chief Editor Dashboard</p>
+        </div>
+        <div class="sidebar-menu">
+            <a href="/chief-editor/dashboard" class="menu-item active">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/chief-editor/pending" class="menu-item">
+                <i class="fas fa-clock"></i> Pending Reviews
+            </a>
+            <a href="/chief-editor/approved" class="menu-item">
+                <i class="fas fa-check-circle"></i> Approved
+            </a>
+            <a href="/chief-editor/stats" class="menu-item">
+                <i class="fas fa-chart-bar"></i> Statistics
+            </a>
+            <div class="menu-divider"></div>
+            <a href="/" target="_blank" class="menu-item">
+                <i class="fas fa-external-link-alt"></i> View Site
+            </a>
+            <a href="/chief-editor/logout" class="menu-item">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="page-title">
+                <h1>Chief Editor Dashboard</h1>
+                <p>Welcome back, <%= user.full_name || 'Chief Editor' %></p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Articles</h3>
+                    <div class="number"><%= stats.totalArticles || 0 %></div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Pending Review</h3>
+                    <div class="number"><%= stats.pendingReviews || 0 %></div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Published This Month</h3>
+                    <div class="number"><%= stats.publishedMonth || 0 %></div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="pending-section">
+            <div class="pending-header">
+                <h2><i class="fas fa-clock" style="color: #dc2626;"></i> Pending Review</h2>
+                <a href="/chief-editor/pending" style="color: #dc2626; text-decoration: none;">View All</a>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Submitted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (pendingArticles && pendingArticles.length > 0) { %>
+                        <% pendingArticles.forEach(article => { %>
+                            <tr>
+                                <td><%= article.title %></td>
+                                <td><%= article.author || 'Unknown' %></td>
+                                <td><%= article.category_name %></td>
+                                <td><%= new Date(article.created_at).toLocaleDateString() %></td>
+                                <td>
+                                    <button class="btn-approve" onclick="approve(<%= article.id %>)">Approve</button>
+                                    <button class="btn-reject" onclick="reject(<%= article.id %>)">Reject</button>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 30px;">
+                                No articles pending review
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function approve(id) {
+            if (confirm('Approve this article?')) {
+                fetch('/chief-editor/approve/' + id, { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) location.reload();
+                    });
+            }
+        }
+
+        function reject(id) {
+            if (confirm('Reject this article?')) {
+                fetch('/chief-editor/reject/' + id, { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) location.reload();
+                    });
+            }
+        }
+    </script>
+</body>
+</html>

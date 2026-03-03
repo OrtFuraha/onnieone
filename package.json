@@ -1,0 +1,22 @@
+{
+  "name": "onieone-news",
+  "version": "1.0.0",
+  "description": "ONNIEONE News Website",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.5",
+    "bcrypt": "^6.0.0",
+    "cheerio": "^1.2.0",
+    "ejs": "^3.1.10",
+    "express": "^4.22.1",
+    "express-fileupload": "^1.5.2",
+    "express-session": "^1.19.0",
+    "multer": "^2.0.2",
+    "node-cron": "^4.2.1",
+    "sqlite3": "^5.1.7"
+  }
+}

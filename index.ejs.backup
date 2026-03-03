@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONNIEONE News - Africa's Trusted News Source</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <!-- Hero Section with Background Image -->
+    <section class="hero">
+        <div class="container">
+            <h1><span>ONNIEONE</span><br>Africa's Trusted News Source</h1>
+            <p>Get the latest breaking news, trending stories, and in-depth coverage from Rwanda, across Africa, and around the world.</p>
+            <div class="hero-buttons">
+                <a href="/trending" class="btn-primary"><i class="fas fa-fire"></i> Trending Now</a>
+                <a href="/region/rwanda" class="btn-outline"><i class="fas fa-map-marker-alt"></i> Rwanda News</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section - White/Grey -->
+    <section class="trending">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-fire"></i> Trending Now</h2>
+                <a href="/trending" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="news-grid">
+                <% if (trendingNews && trendingNews.length > 0) { %>
+                    <% trendingNews.forEach(news => { %>
+                        <div class="news-card">
+                            <img src="<%= news.image || 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=500' %>" 
+                                 alt="<%= news.title %>" 
+                                 class="news-image">
+                            <div class="news-content">
+                                <span class="news-category"><%= news.category_name || 'News' %></span>
+                                <h3 class="news-title">
+                                    <a href="/article/<%= news.id %>"><%= news.title %></a>
+                                </h3>
+                                <p><%= news.summary ? news.summary.substring(0, 100) + '...' : '' %></p>
+                                <div class="news-meta">
+                                    <span><i class="far fa-eye"></i> <%= news.views || 0 %> views</span>
+                                    <span><i class="far fa-clock"></i> <%= new Date(news.published_at).toLocaleDateString() %></span>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <!-- Sample cards when no news -->
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=500" class="news-image">
+                        <div class="news-content">
+                            <span class="news-category">Sports</span>
+                            <h3 class="news-title"><a href="#">Africa Cup of Nations: Rwanda Prepares for Historic Match</a></h3>
+                            <p>Excitement builds as the national team prepares for the biggest match in their history...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-eye"></i> 1.2k views</span>
+                                <span><i class="far fa-clock"></i> 2 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=500" class="news-image">
+                        <div class="news-content">
+                            <span class="news-category">Politics</span>
+                            <h3 class="news-title"><a href="#">East African Leaders Meet for Regional Summit</a></h3>
+                            <p>Regional cooperation and economic integration top the agenda at the summit...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-eye"></i> 856 views</span>
+                                <span><i class="far fa-clock"></i> 5 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500" class="news-image">
+                        <div class="news-content">
+                            <span class="news-category">Business</span>
+                            <h3 class="news-title"><a href="#">Rwanda's Tech Industry Shows Remarkable Growth</a></h3>
+                            <p>New investments pour into Kigali's innovation hub as tech sector expands...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-eye"></i> 2.1k views</span>
+                                <span><i class="far fa-clock"></i> 1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Section - Black/Red -->
+    <section class="regional">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-globe-africa"></i> Regional Coverage</h2>
+            </div>
+            <div class="region-grid">
+                <% if (regions && regions.length > 0) { %>
+                    <% regions.forEach(region => { %>
+                        <div class="region-card" style="background-image: url('<%= region.image || 'https://images.unsplash.com/photo-1580066221083-664e16b986c7?w=500' %>');">
+                            <span class="region-flag"><%= region.flag || '🌍' %></span>
+                            <div class="region-overlay">
+                                <h3><%= region.name %></h3>
+                                <p><%= region.news_count || 0 %> articles</p>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <div class="region-card" style="background-image: url('https://images.unsplash.com/photo-1580066221083-664e16b986c7?w=500');">
+                        <span class="region-flag">🇷🇼</span>
+                        <div class="region-overlay">
+                            <h3>Rwanda</h3>
+                            <p>24 articles</p>
+                        </div>
+                    </div>
+                    <div class="region-card" style="background-image: url('https://images.unsplash.com/photo-1547496502-89578615235f?w=500');">
+                        <span class="region-flag">🇰🇪</span>
+                        <div class="region-overlay">
+                            <h3>Kenya</h3>
+                            <p>18 articles</p>
+                        </div>
+                    </div>
+                    <div class="region-card" style="background-image: url('https://images.unsplash.com/photo-1523805009345-74488443a9e5?w=500');">
+                        <span class="region-flag">🇳🇬</span>
+                        <div class="region-overlay">
+                            <h3>Nigeria</h3>
+                            <p>15 articles</p>
+                        </div>
+                    </div>
+                    <div class="region-card" style="background-image: url('https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?w=500');">
+                        <span class="region-flag">🇿🇦</span>
+                        <div class="region-overlay">
+                            <h3>South Africa</h3>
+                            <p>12 articles</p>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Section - White -->
+    <section class="latest">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-clock"></i> Latest News</h2>
+                <a href="/latest" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="latest-grid">
+                <% if (latestNews && latestNews.length > 0) { %>
+                    <% latestNews.forEach(news => { %>
+                        <div class="news-card">
+                            <img src="<%= news.image || 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=500' %>" 
+                                 alt="<%= news.title %>" 
+                                 class="news-image">
+                            <div class="news-content">
+                                <span class="news-category"><%= news.category_name || 'News' %></span>
+                                <h3 class="news-title">
+                                    <a href="/article/<%= news.id %>"><%= news.title %></a>
+                                </h3>
+                                <div class="news-meta">
+                                    <span><i class="far fa-clock"></i> <%= new Date(news.published_at).toLocaleDateString() %></span>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <!-- Sample cards -->
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=500" class="news-image">
+                        <div class="news-content">
+                            <h3 class="news-title"><a href="#">Breaking News Headline</a></h3>
+                            <div class="news-meta">
+                                <span><i class="far fa-clock"></i> 2 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=500" class="news-image">
+                        <div class="news-content">
+                            <h3 class="news-title"><a href="#">Latest Updates from the Region</a></h3>
+                            <div class="news-meta">
+                                <span><i class="far fa-clock"></i> 3 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500" class="news-image">
+                        <div class="news-content">
+                            <h3 class="news-title"><a href="#">Regional News Update</a></h3>
+                            <div class="news-meta">
+                                <span><i class="far fa-clock"></i> 5 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=500" class="news-image">
+                        <div class="news-content">
+                            <h3 class="news-title"><a href="#">World News Today</a></h3>
+                            <div class="news-meta">
+                                <span><i class="far fa-clock"></i> 6 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

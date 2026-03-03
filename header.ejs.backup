@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONNIEONE News - Africa's Trusted News Source</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Header Styles */
+        .site-header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid #dc2626;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .logo a {
+            text-decoration: none;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-onnieone {
+            color: #000;
+        }
+        
+        .logo-news {
+            color: #dc2626;
+            position: relative;
+        }
+        
+        .logo-news::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #dc2626;
+            border-radius: 2px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-box form {
+            display: flex;
+            border: 2px solid #e5e7eb;
+            border-radius: 50px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+        
+        .search-box form:focus-within {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220,38,38,0.1);
+        }
+        
+        .search-box input {
+            border: none;
+            padding: 12px 20px;
+            width: 250px;
+            outline: none;
+            font-size: 0.95rem;
+            background: transparent;
+        }
+        
+        .search-box button {
+            background: #000;
+            border: none;
+            padding: 12px 20px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .search-box button:hover {
+            background: #dc2626;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            background: #f3f4f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: #dc2626;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 5px;
+        }
+        
+        .nav-menu > li {
+            position: relative;
+        }
+        
+        .nav-menu > li > a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            color: #374151;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        
+        .nav-menu > li > a:hover {
+            color: #dc2626;
+            background: #f3f4f6;
+        }
+        
+        .nav-menu > li > a i {
+            color: #dc2626;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            padding: 10px 0;
+            display: none;
+            z-index: 1000;
+            border-top: 3px solid #dc2626;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .dropdown-menu li {
+            list-style: none;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            color: #4b5563;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #f3f4f6;
+            color: #dc2626;
+            padding-left: 25px;
+        }
+        
+        .dropdown-menu i {
+            width: 20px;
+            color: #dc2626;
+        }
+        
+        .region-flag {
+            font-size: 1.2rem;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .btn-admin {
+            background: #000;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .btn-admin:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220,38,38,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-right {
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .search-box form {
+                width: 100%;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .main-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                display: none;
+                box-shadow: none;
+                padding-left: 20px;
+            }
+            
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="/">
+                        <span class="logo-onnieone">ONNIEONE</span>
+                        <span class="logo-news">NEWS</span>
+                    </a>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <form action="/search" method="GET">
+                            <input type="text" name="q" placeholder="<%= t('Search news...', 'Rechercher...', 'Shakisha...') %>">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <%- include('language-switcher') %>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                    <li><a href="/"><i class="fas fa-home"></i> <%= t('Home', 'Accueil', 'Ahabanza') %></a></li>
+                    <li><a href="/trending"><i class="fas fa-fire"></i> <%= t('Trending', 'Tendances', 'Bikunzwe') %></a></li>
+                    <li class="dropdown">
+                        <a href="#"><i class="fas fa-newspaper"></i> <%= t('News', 'Actualités', 'Amakuru') %> <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/category/politics"><i class="fas fa-landmark"></i> <%= t('Politics', 'Politique', 'Politiki') %></a></li>
+                            <li><a href="/category/business"><i class="fas fa-chart-line"></i> <%= t('Business', 'Affaires', 'Ubucuruzi') %></a></li>
+                            <li><a href="/category/technology"><i class="fas fa-microchip"></i> <%= t('Technology', 'Technologie', 'Ikoranabuhanga') %></a></li>
+                            <li><a href="/category/culture"><i class="fas fa-music"></i> <%= t('Culture', 'Culture', 'Umuco') %></a></li>
+                            <li><a href="/category/sports"><i class="fas fa-futbol"></i> <%= t('Sports', 'Sports', 'Imikino') %></a></li>
+                            <li><a href="/category/entertainment"><i class="fas fa-film"></i> <%= t('Entertainment', 'Divertissement', 'Imyidagaduro') %></a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#"><i class="fas fa-globe-africa"></i> <%= t('Regions', 'Régions', 'Uturere') %> <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/region/rwanda"><span class="region-flag">🇷🇼</span> Rwanda</a></li>
+                            <li><a href="/region/east-africa"><span class="region-flag">🌍</span> <%= t('East Africa', 'Afrique de l\'Est', 'Iburasirazuba') %></a></li>
+                            <li><a href="/region/west-africa"><span class="region-flag">🌍</span> <%= t('West Africa', 'Afrique de l\'Ouest', 'Uburengerazuba') %></a></li>
+                            <li><a href="/region/south-africa"><span class="region-flag">🇿🇦</span> <%= t('South Africa', 'Afrique du Sud', 'Amajyepfo') %></a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#"><i class="fas fa-play-circle"></i> <%= t('Multimedia', 'Multimédia', 'Itangazamakuru') %> <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/videos"><i class="fas fa-video"></i> <%= t('Videos', 'Vidéos', 'Amafiye') %></a></li>
+                            <li><a href="/photos"><i class="fas fa-images"></i> <%= t('Photo Galleries', 'Galeries Photos', 'Amashusho') %></a></li>
+                            <li><a href="/opinion"><i class="fas fa-pen-fancy"></i> <%= t('Opinion', 'Opinion', 'Ibitekerezo') %></a></li>
+                            <li><a href="/analysis"><i class="fas fa-chart-bar"></i> <%= t('Analysis', 'Analyse', 'Isesengura') %></a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/authors"><i class="fas fa-users"></i> <%= t('Journalists', 'Journalistes', 'Abanyamakuru') %></a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <a href="/admin/login" class="btn-admin"><i class="fas fa-lock"></i> Admin</a>
+                </div>
+            </nav>
+        </div>
+    </header>

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= category.name %> News - ONNIEONE News</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Sports Category Specific Styles */
+        .category-header {
+            background: linear-gradient(135deg, #000000 0%, #dc2626 70%, #ffffff 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.05) 0px,
+                rgba(255,255,255,0.05) 20px,
+                rgba(220,38,38,0.05) 20px,
+                rgba(220,38,38,0.05) 40px,
+                rgba(0,0,0,0.05) 40px,
+                rgba(0,0,0,0.05) 60px
+            );
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.5); }
+        }
+
+        .category-header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .category-icon-large {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(220,38,38,0.5));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .category-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #ffffff 0%, #dc2626 50%, #000000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .category-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Sports Stats Bar */
+        .sports-stats {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-bottom: 3px solid #dc2626;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #dc2626;
+            min-width: 200px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #dc2626, #000000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            color: #1a1a1a;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-number {
+            color: #dc2626;
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+
+        /* Featured Match Section */
+        .featured-match {
+            background: linear-gradient(135deg, #1a1a1a, #000000);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .match-container {
+            display: grid;
+            grid-template-columns: 1fr 0.5fr 1fr;
+            gap: 20px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .team {
+            padding: 20px;
+        }
+
+        .team-logo {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(220,38,38,0.5));
+        }
+
+        .team-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .match-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #dc2626;
+            text-shadow: 0 0 20px rgba(220,38,38,0.5);
+        }
+
+        .match-status {
+            background: #dc2626;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .match-time {
+            color: #e5e5e5;
+            margin-top: 10px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: #1a1a1a;
+            padding: 15px 0;
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+        }
+
+        .filter-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: #2d2d2d;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn i {
+            font-size: 0.9rem;
+        }
+
+        .sort-select {
+            padding: 8px 20px;
+            background: white;
+            border: 2px solid #dc2626;
+            border-radius: 30px;
+            color: #1a1a1a;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Main Content Layout */
+        .category-content {
+            padding: 40px 0;
+            background: #f5f5f5;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        /* Featured Article */
+        .featured-article {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-left: 4px solid #dc2626;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .featured-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+
+        .sports-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #dc2626;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .featured-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .featured-title a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .featured-title a:hover {
+            color: #dc2626;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 20px;
+            color: #e5e5e5;
+            font-size: 0.9rem;
+        }
+
+        .featured-meta i {
+            color: #dc2626;
+            margin-right: 5px;
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: #dc2626;
+            box-shadow: 0 5px 15px rgba(220,38,38,0.2);
+        }
+
+        .news-card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .news-card-content {
+            padding: 20px;
+        }
+
+        .news-card-category {
+            color: #dc2626;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .news-card-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+            line-height: 1.4;
+        }
+
+        .news-card-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .news-card-title a:hover {
+            color: #dc2626;
+        }
+
+        .news-card-meta {
+            display: flex;
+            gap: 15px;
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+
+        .news-card-meta i {
+            color: #dc2626;
+            margin-right: 3px;
+        }
+
+        /* League Table */
+        .league-table {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-top: 4px solid #dc2626;
+        }
+
+        .league-table h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .league-table h3 i {
+            color: #dc2626;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            text-align: left;
+            padding: 12px;
+            background: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            border-bottom: 2px solid #dc2626;
+        }
+
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .team-rank {
+            font-weight: bold;
+            color: #dc2626;
+        }
+
+        .team-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-icon {
+            width: 30px;
+            height: 30px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dc2626;
+        }
+
+        /* Upcoming Matches */
+        .upcoming-matches {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .match-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .match-item:last-child {
+            border-bottom: none;
+        }
+
+        .match-teams {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .match-teams i {
+            font-size: 1.5rem;
+            color: #dc2626;
+        }
+
+        .match-details {
+            text-align: right;
+        }
+
+        .match-date {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .match-league {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        /* Sidebar Widgets */
+        .sidebar-widget {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-top: 4px solid #dc2626;
+        }
+
+        .widget-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .widget-title i {
+            color: #dc2626;
+        }
+
+        /* Top Scorers */
+        .top-scorer-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .top-scorer-item:last-child {
+            border-bottom: none;
+        }
+
+        .scorer-rank {
+            width: 30px;
+            height: 30px;
+            background: #dc2626;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .scorer-info {
+            flex: 1;
+        }
+
+        .scorer-name {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .scorer-team {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        .scorer-goals {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #dc2626;
+        }
+
+        /* Live Scores */
+        .live-score-item {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #dc2626;
+        }
+
+        .live-match {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .live-teams {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .live-score {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #dc2626;
+        }
+
+        .live-status {
+            background: #dc2626;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .match-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            .stat-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <!-- Sports Category Header -->
+    <div class="category-header">
+        <div class="container">
+            <div class="category-header-content">
+                <div class="category-icon-large">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <h1><%= category.name %></h1>
+                <p>Latest sports news, live scores, and updates from around the world</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sports Stats Bar -->
+    <div class="sports-stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Articles</h3>
+                        <div class="stat-number"><%= news ? news.length : 0 %></div>
+                        <div class="stat-label">Latest updates</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Trending</h3>
+                        <div class="stat-number">
+                            <% 
+                                let trendingCount = 0;
+                                if (news) {
+                                    news.forEach(item => { if(item.is_trending) trendingCount++; });
+                                }
+                            %>
+                            <%= trendingCount %>
+                        </div>
+                        <div class="stat-label">Hot stories</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Views</h3>
+                        <div class="stat-number">
+                            <% 
+                                let totalViews = 0;
+                                if (news) {
+                                    news.forEach(item => { totalViews += item.views || 0; });
+                                }
+                            %>
+                            <%= totalViews %>
+                        </div>
+                        <div class="stat-label">This week</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Match (Example) -->
+    <div class="featured-match">
+        <div class="container">
+            <div class="match-container">
+                <div class="team">
+                    <div class="team-logo">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="team-name">Rwanda</div>
+                </div>
+                <div>
+                    <div class="match-score">2 - 1</div>
+                    <span class="match-status">LIVE</span>
+                    <div class="match-time">67'</div>
+                </div>
+                <div class="team">
+                    <div class="team-logo">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="team-name">Nigeria</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="container">
+            <div class="filter-wrapper">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" onclick="filterNews('all')">
+                        <i class="fas fa-newspaper"></i> All
+                    </button>
+                    <button class="filter-btn" onclick="filterNews('trending')">
+                        <i class="fas fa-fire"></i> Trending
+                    </button>
+                    <button class="filter-btn" onclick="filterNews('featured')">
+                        <i class="fas fa-star"></i> Featured
+                    </button>
+                    <button class="filter-btn" onclick="filterNews('latest')">
+                        <i class="fas fa-clock"></i> Latest
+                    </button>
+                </div>
+                <select class="sort-select" onchange="sortNews(this.value)">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="most-viewed">Most Viewed</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="category-content">
+        <div class="container">
+            <% if (news && news.length > 0) { %>
+                <!-- Content Grid -->
+                <div class="content-grid">
+                    <!-- Left Column -->
+                    <div class="left-column">
+                        <!-- Featured Article -->
+                        <% const featured = news[0]; %>
+                        <article class="featured-article">
+                            <div style="position: relative;">
+                                <img src="<%= featured.image || 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800' %>" 
+                                     alt="<%= featured.title %>" 
+                                     class="featured-image">
+                                <div class="featured-overlay">
+                                    <span class="sports-badge">
+                                        <i class="fas fa-futbol"></i> FEATURED MATCH
+                                    </span>
+                                    <h2 class="featured-title">
+                                        <a href="/article/<%= featured.id %>"><%= featured.title %></a>
+                                    </h2>
+                                    <div class="featured-meta">
+                                        <span><i class="far fa-user"></i> <%= featured.author || 'Sports Desk' %></span>
+                                        <span><i class="far fa-clock"></i> <%= new Date(featured.published_at).toLocaleDateString() %></span>
+                                        <span><i class="far fa-eye"></i> <%= featured.views || 0 %> views</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- News Grid -->
+                        <% if (news.length > 1) { %>
+                            <div class="news-grid">
+                                <% for(let i = 1; i < Math.min(news.length, 5); i++) { %>
+                                    <article class="news-card">
+                                        <img src="<%= news[i].image || 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=400' %>" 
+                                             alt="<%= news[i].title %>" 
+                                             class="news-card-image">
+                                        <div class="news-card-content">
+                                            <span class="news-card-category">
+                                                <i class="fas fa-futbol"></i> <%= news[i].category_name || 'Sports' %>
+                                            </span>
+                                            <h3 class="news-card-title">
+                                                <a href="/article/<%= news[i].id %>"><%= news[i].title %></a>
+                                            </h3>
+                                            <div class="news-card-meta">
+                                                <span><i class="far fa-clock"></i> <%= new Date(news[i].published_at).toLocaleDateString() %></span>
+                                                <span><i class="far fa-eye"></i> <%= news[i].views || 0 %></span>
+                                            </div>
+                                        </div>
+                                    </article>
+                                <% } %>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <!-- Right Column - Sidebar -->
+                    <div class="sidebar-column">
+                        <!-- League Table -->
+                        <div class="league-table">
+                            <h3>
+                                <i class="fas fa-trophy"></i>
+                                Top League Standings
+                            </h3>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Team</th>
+                                        <th>P</th>
+                                        <th>W</th>
+                                        <th>D</th>
+                                        <th>L</th>
+                                        <th>Pts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="team-rank">1</td>
+                                        <td class="team-name-cell">
+                                            <span class="team-icon"><i class="fas fa-shield-alt"></i></span>
+                                            APR FC
+                                        </td>
+                                        <td>18</td>
+                                        <td>14</td>
+                                        <td>3</td>
+                                        <td>1</td>
+                                        <td><strong>45</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="team-rank">2</td>
+                                        <td class="team-name-cell">
+                                            <span class="team-icon"><i class="fas fa-futbol"></i></span>
+                                            Rayon Sports
+                                        </td>
+                                        <td>18</td>
+                                        <td>12</td>
+                                        <td>4</td>
+                                        <td>2</td>
+                                        <td><strong>40</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="team-rank">3</td>
+                                        <td class="team-name-cell">
+                                            <span class="team-icon"><i class="fas fa-shield-alt"></i></span>
+                                            AS Kigali
+                                        </td>
+                                        <td>18</td>
+                                        <td>11</td>
+                                        <td>5</td>
+                                        <td>2</td>
+                                        <td><strong>38</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Top Scorers -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">
+                                <i class="fas fa-star"></i> Top Scorers
+                            </h3>
+                            <div class="top-scorer-item">
+                                <span class="scorer-rank">1</span>
+                                <div class="scorer-info">
+                                    <div class="scorer-name">John MUGABO</div>
+                                    <div class="scorer-team">APR FC</div>
+                                </div>
+                                <div class="scorer-goals">15</div>
+                            </div>
+                            <div class="top-scorer-item">
+                                <span class="scorer-rank">2</span>
+                                <div class="scorer-info">
+                                    <div class="scorer-name">Eric KAYITARE</div>
+                                    <div class="scorer-team">Rayon Sports</div>
+                                </div>
+                                <div class="scorer-goals">12</div>
+                            </div>
+                            <div class="top-scorer-item">
+                                <span class="scorer-rank">3</span>
+                                <div class="scorer-info">
+                                    <div class="scorer-name">Peter UWIMANA</div>
+                                    <div class="scorer-team">AS Kigali</div>
+                                </div>
+                                <div class="scorer-goals">10</div>
+                            </div>
+                        </div>
+
+                        <!-- Live Scores -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">
+                                <i class="fas fa-broadcast-tower"></i> Live Scores
+                            </h3>
+                            <div class="live-score-item">
+                                <div class="live-match">
+                                    <div class="live-teams">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>APR FC</span>
+                                    </div>
+                                    <div class="live-score">2 - 1</div>
+                                    <div class="live-teams">
+                                        <span>Rayon Sports</span>
+                                        <i class="fas fa-futbol"></i>
+                                    </div>
+                                </div>
+                                <div style="text-align: center; margin-top: 10px;">
+                                    <span class="live-status">LIVE</span>
+                                    <span style="margin-left: 10px;">67'</span>
+                                </div>
+                            </div>
+                            <div class="live-score-item">
+                                <div class="live-match">
+                                    <div class="live-teams">
+                                        <i class="fas fa-futbol"></i>
+                                        <span>AS Kigali</span>
+                                    </div>
+                                    <div class="live-score">0 - 0</div>
+                                    <div class="live-teams">
+                                        <span>Police FC</span>
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                </div>
+                                <div style="text-align: center; margin-top: 10px;">
+                                    <span class="live-status">LIVE</span>
+                                    <span style="margin-left: 10px;">32'</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Matches -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">
+                                <i class="fas fa-calendar-alt"></i> Upcoming Matches
+                            </h3>
+                            <div class="match-item">
+                                <div class="match-teams">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>APR FC vs Rayon Sports</span>
+                                </div>
+                                <div class="match-details">
+                                    <div class="match-date">Tomorrow</div>
+                                    <div class="match-league">Premier League</div>
+                                </div>
+                            </div>
+                            <div class="match-item">
+                                <div class="match-teams">
+                                    <i class="fas fa-futbol"></i>
+                                    <span>AS Kigali vs Police FC</span>
+                                </div>
+                                <div class="match-details">
+                                    <div class="match-date">Mar 25</div>
+                                    <div class="match-league">Premier League</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } else { %>
+                <!-- No News Yet -->
+                <div style="text-align: center; padding: 80px 0; background: white; border-radius: 10px;">
+                    <i class="fas fa-futbol" style="font-size: 5rem; color: #dc2626; margin-bottom: 20px;"></i>
+                    <h2 style="color: #1a1a1a; margin-bottom: 10px;">No Sports News Yet</h2>
+                    <p style="color: #6c757d; max-width: 400px; margin: 0 auto;">Check back soon for the latest sports updates and match coverage.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+        <script>
+        // Array of jokes for the "Joke of the Day" feature
+        const jokes = [
+            "Why don't scientists trust atoms? Because they make up everything!",
+            "What do you call a fake noodle? An impasta!",
+            "Why did the scarecrow win an award? He was outstanding in his field!",
+            "What do you call a bear with no teeth? A gummy bear!",
+            "Why don't eggs tell jokes? They'd crack each other up!",
+            "What do you call a sleeping bull? A bulldozer!",
+            "Why did the math book look sad? Because it had too many problems!",
+            "What do you call a fish wearing a bowtie? Sofishticated!",
+            "Why can't you give Elsa a balloon? Because she will let it go!",
+            "What do you call a lazy kangaroo? A pouch potato!"
+        ];
+
+        function newJoke() {
+            const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+            const jokeElement = document.querySelector('.joke-content');
+            if (jokeElement) {
+                jokeElement.style.opacity = '0';
+                setTimeout(() => {
+                    jokeElement.textContent = randomJoke;
+                    jokeElement.style.opacity = '1';
+                }, 300);
+            }
+        }
+
+        function filterComedy(type) {
+            document.querySelectorAll('.filter-btn-comedy').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+            window.location.href = '/category/comedy?filter=' + type;
+        }
+
+        function sortComedy(order) {
+            window.location.href = '/category/comedy?sort=' + order;
+        }
+
+        function submitJoke() {
+            const joke = prompt("Share your funniest joke with us! What's your best joke?");
+            if (joke && joke.trim() !== '') {
+                alert("😂 Thanks for the laugh! We'll review your joke and might feature it!");
+            } else if (joke) {
+                alert("That was a silent joke? 😅 Please share a real joke next time!");
+            }
+        }
+
+        function beFirst() {
+            submitJoke();
+        }
+
+        function laughNow() {
+            const laughs = ['🤣', '😂', '😆', '😄', '😁', '😊', '😹', '🤪'];
+            const randomLaugh = laughs[Math.floor(Math.random() * laughs.length)];
+            alert(randomLaugh + ' Keep laughing! Life is better with humor!');
+        }
+
+        // Initialize any animations
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Comedy page loaded! Ready to laugh! 😂');
+        });
+    </script>
+</body>
+</html>
